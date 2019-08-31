@@ -1,4 +1,4 @@
-Welcome to the nsdlib wiki!
+Welcome to the NES Snund Driver & Libraly (Nsd.lib) wiki!
 This is a sound driver for the Nintendo Entertainment System (NES) and other compatible machines. You can use it to play Background Music (BGM) and Sound Effects (SE) in your game projects and demos.
 
 ## Features
