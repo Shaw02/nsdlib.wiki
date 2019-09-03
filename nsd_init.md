@@ -20,7 +20,7 @@ User application must call this function `nsd_init()` at the startup.
 
 ---
 ## Notes
-User application must call this function before call [[nsd_main() function|nsd_main]].
+User application must call this function before call [[nsd_main()|nsd_main]] function.
 This function does not control the VBlank interrupt.
 If user application use the VBlank interrupt, please refer the following flow.
 1.  First, Call this function `nsd_init()`
