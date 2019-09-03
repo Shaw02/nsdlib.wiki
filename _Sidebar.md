@@ -1,18 +1,18 @@
 * [[Home]]
 * Function reference
-    - [[nsd_init(void)|nsd_init]]
-    - nsd_set_dpcm(nsd_dpcm* dpcm)
-    - [[nsd_main(void)|nsd_main]]
-    - nsd_main_bgm(void)
-    - nsd_main_se(void)
-    - nsd_play_bgm(void *bgm)
-    - nsd_stop_bgm(void)
-    - nsd_play_se(void *se)
-    - nsd_stop_se(void)
-    - nsd_pause_bgm(void)
-    - nsd_resume_bgm(void)
-    - nsd_save(void *buff)
-    - nsd_load(void *buff)
+    - [[nsd_init]]
+    - nsd_set_dpcm
+    - [[nsd_main]]
+    - nsd_main_bgm
+    - nsd_main_se
+    - nsd_play_bgm
+    - nsd_stop_bgm
+    - nsd_play_se
+    - nsd_stop_se
+    - nsd_pause_bgm
+    - nsd_resume_bgm
+    - nsd_save
+    - nsd_load
 * MML command reference
     - Define Envelope pattern (`E(){}`)
     - Define Patch pattern (`P(){}`)
