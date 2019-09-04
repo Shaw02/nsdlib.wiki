@@ -1,20 +1,21 @@
 * [[Home]]
-* [Developer's Guide|DevelopersGuide]
+* [[Developer's Guide|DevelopersGuide]]
 * Function reference
     - [[nsd_init]]
-    - nsd_set_dpcm
+    - [[nsd_set_dpcm]]
     - [[nsd_main]]
     - nsd_main_bgm
     - nsd_main_se
-    - nsd_play_bgm
-    - nsd_stop_bgm
-    - nsd_play_se
-    - nsd_stop_se
+    - [[nsd_play_bgm]]
+    - [[nsd_stop_bgm]]
+    - [[nsd_play_se]]
+    - [[nsd_stop_se]]
     - nsd_pause_bgm
     - nsd_resume_bgm
     - nsd_save
     - nsd_load
 * MML command reference
+    - Setting command
     - Define Envelope pattern (`E(){}`)
     - Define Patch pattern (`P(){}`)
     - Define Delta PCM (`DPCM{}`)
