@@ -1,8 +1,8 @@
-# Function Reference: `nsd_play_bgm(void* se )`
+# Function Reference: `nsd_play_se(void* se )`
 
 ## Define
 ``` C
-    void    __fastcall__    nsd_play_bgm(void* se );
+    void    __fastcall__    nsd_play_se(void* se );
 ```
 
 ---
@@ -15,7 +15,7 @@ No outputs
 
 ---
 ## Contents
-Sound driver will start the playing music that was set to `void* se`.
+Sound driver will start the playing se that was set to `void* se`.
 
 ---
 ## Notes
