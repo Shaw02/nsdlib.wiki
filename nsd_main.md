@@ -1,7 +1,7 @@
 # Function Reference: `nsd_main()`
 
 ## Define
-```
+``` C
     void    __fastcall__    nsd_main(void );
 ```
 
