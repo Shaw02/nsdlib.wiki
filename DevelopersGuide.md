@@ -1,25 +1,26 @@
 # Developer's Guide
 
-This libraly is made for cc65.
-This document are witten for cc65.
+This libraly is made for [cc65](https://github.com/cc65/cc65).  
+This document are witten for [cc65](https://github.com/cc65/cc65).
 
 
 ## Coding guide
-
-User SHOULD include the following code to your source code.
+User source code SHOULD include the following code.  
 In these include file, there is the prototype declaration for control function and structure define of this library.
 
-``` C:For C language
+***For C language ***
+``` C
 #include	"nsd.h"
 ```
 
-``` Assembly:For Assembly language
+***For Assembly language ***
+``` Assembly
 	.include	"nsd.inc"
 ```
 
-## Linking guide
 
-User SHOULD link the `nsd,lib` as object libraly.
+## Linking guide
+User SHOULD link the `nsd.lib` as object libraly with the `ld65.exe`.
 
 
 ## Reference
@@ -36,16 +37,19 @@ This libraly is used the following segment.
 
 ### Using memory
 
-This libraly is using any Zeropage area of 6502.
-Therefore, user MUST write the config file for linker `ld65.exe`, and MUST add the option `-t none` to linker.
+This libraly is using any Zeropage area of 6502.  
+Therefore, when assemble `.s` file with the `ca65.exe` and compile `.c` file with the `cl65.exe`,
+user MUST set the option `-t none`.  
+Moreover, when link the object files with the `ld65.exe`, 
+user MUST set the option `-C` with the config file that reserved zeropage for `nsd.lib`.  
 
 
 ### Using label
 
-In the label with extern define, this label name starts with `_nsd_`.
+In the label with extern define, this label names are started with `_nsd_`.
 (First `_` is for the calling conversion of C language.)
 
-If C language, the label name starts with `nsd_`.
+If C language, these label names start with `nsd_`.
 
 
 ---
@@ -54,7 +58,6 @@ If C language, the label name starts with `nsd_`.
 ## Calling conversion
 
 __fastcall__ of cc65.
-
 
 
 ---
@@ -66,15 +69,14 @@ MML compiler can convert to the aasembly source code for `ca65.exe`.
 ## About the label name
 
 MML file can wirte the define of the label starting name.
-MML compiler `nsc.exe` will name the label automatic.
-
+MML compiler `nsc.exe` will name the label automatic with the starting name.
 
 
 ---
 # Samples
 
-
-``` C:testmus.mml
+***testmus.mml***
+``` C
 #title	"Test"
 #Label	"_Test_"	//'_' is need for calling conversion of C langage.
 #bgm	1
@@ -111,7 +113,8 @@ BGM(0){
 }
 ```
 
-``` C:test.c
+***test.c***
+``` C
 #define	__NES__
 
 #include	<nes.h>
@@ -119,27 +122,28 @@ BGM(0){
 #include	"..\..\include\nsd.h"
 
 //Music Data
-extern	const	char		Test_BGM0[];		//‚bŒ¾Œê‚È‚Ì‚ÅAƒVƒ“ƒ{ƒ‹æ“ª‚Ì'_'‚Í•s—vB
-extern	const	nsd_dpcm	Test_DPCMinfo[];	//‚bŒ¾Œê‚È‚Ì‚ÅAƒVƒ“ƒ{ƒ‹æ“ª‚Ì'_'‚Í•s—vB
+extern	const	char		Test_BGM0[];		//ï¼£è¨€èªãªã®ã§ã€ã‚·ãƒ³ãƒœãƒ«å…ˆé ­ã®'_'ã¯ä¸è¦ã€‚
+extern	const	nsd_dpcm	Test_DPCMinfo[];	//ï¼£è¨€èªãªã®ã§ã€ã‚·ãƒ³ãƒœãƒ«å…ˆé ­ã®'_'ã¯ä¸è¦ã€‚
 
 //Main routine
 void	main()
 {
 
-	nsd_init();						//‰¹Œ¹ƒhƒ‰ƒCƒo‚Ì‰Šú‰»B•K‚¸ŒÄ‚ÔB
-	nsd_set_dpcm(Test_DPCMinfo);	//‡™PCM§Œä\‘¢‘Ì‚ÌƒZƒbƒg
+	nsd_init();						//éŸ³æºãƒ‰ãƒ©ã‚¤ãƒã®åˆæœŸåŒ–ã€‚å¿…ãšå‘¼ã¶ã€‚
+	nsd_set_dpcm(Test_DPCMinfo);	//âŠ¿PCMåˆ¶å¾¡æ§‹é€ ä½“ã®ã‚»ãƒƒãƒˆ
 
 	nsd_play_bgm(Test_BGM0);		//Start music
 
 	while(1){
 		waitvblank();
-		nsd_main();		//V-Blank–ˆ‚ÉŒÄ‚Ño‚·Bi‚±‚±‚É‘‚©‚È‚­‚Ä‚àANMIŠ„‚è‚İ‚Å‚â‚Á‚Ä‚à—Ç‚¢Bj
+		nsd_main();		//V-Blankæ¯ã«å‘¼ã³å‡ºã™ã€‚ï¼ˆã“ã“ã«æ›¸ã‹ãªãã¦ã‚‚ã€NMIå‰²ã‚Šè¾¼ã¿ã§ã‚„ã£ã¦ã‚‚è‰¯ã„ã€‚ï¼‰
 	}
 
 }
 ```
 
-``` makefike:config.cfg
+***config.cfg***
+``` Makefile
 MEMORY {
     # INES Cartridge Header
     HEADER:   start = $0,    size = $10,   file = %O ,fill = yes;
@@ -192,7 +196,8 @@ SYMBOLS {
     __STACKSIZE__: type = weak, value = $0300;      for cc65 version 2.14
 ```
 
-``` shell: make.bat
+***make.bat***
+``` Batchfile
 cl65 -t none -Oi -Os -Or -c -o test.o test.c
 nsc -a testmus.mml
 ca65 -t none testmus.s
