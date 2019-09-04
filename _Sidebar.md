@@ -1,4 +1,5 @@
 * [[Home]]
+* [Developer's Guide|DevelopersGuide]
 * Function reference
     - [[nsd_init]]
     - nsd_set_dpcm
