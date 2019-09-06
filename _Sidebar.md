@@ -15,7 +15,7 @@
     - nsd_save
     - nsd_load
 * Structure reference
-    - [[dpcm_info]]
+    - [[nsd_dpcm]]
 * MML command reference
     - Setting command
     - Define Envelope pattern (`E(){}`)
