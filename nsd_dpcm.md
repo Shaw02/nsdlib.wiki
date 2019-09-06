@@ -1,7 +1,7 @@
 # Structure Reference: `nsd_dpcm`
 
 ## Define
-*** nsd.inc (Include file for C language) ***
+***nsd.inc (Include file for C language)***
 ``` C
 typedef struct{
     char        Control;            /*  I/O 0x4010  */
@@ -11,7 +11,7 @@ typedef struct{
 } nsd_dpcm;
 ```
 
-*** nsd.h (Include file for assembly language) ***
+***nsd.h (Include file for assembly language)***
 ``` Assembly
 .Struct nsd_dpcm
         Control         .byte       ;I/O 0x4010
