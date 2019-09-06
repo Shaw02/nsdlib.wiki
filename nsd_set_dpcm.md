@@ -7,7 +7,7 @@
 
 ---
 ## Inputs
-- `nsd_dpcm* dpcm`: Please set the pointer of delta PCM information.
+- `nsd_dpcm* dpcm`: Please set the pointer of [[delta PCM information (nsd_dpcm)|nsd_dpcm]].
 
 ---
 ## Outputs

@@ -8,12 +8,12 @@ This document are witten for [cc65](https://github.com/cc65/cc65).
 User source code SHOULD include the following code.  
 In these include file, there is the prototype declaration for control function and structure define of this library.
 
-***For C language ***
+*** For C language ***
 ``` C
 #include	"nsd.h"
 ```
 
-***For Assembly language ***
+*** For Assembly language ***
 ``` Assembly
 	.include	"nsd.inc"
 ```

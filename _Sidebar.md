@@ -14,6 +14,8 @@
     - nsd_resume_bgm
     - nsd_save
     - nsd_load
+* Structure reference
+    - [[dpcm_info]]
 * MML command reference
     - Setting command
     - Define Envelope pattern (`E(){}`)
