@@ -38,7 +38,9 @@ As abobe, this library is using the `ZEROPAGE` area.
 Therefore, when assemble `.s` file with the `ca65.exe` and when compile `.c` file with the `cl65.exe`,
 user MUST set the option `-t none`.  
 Moreover, when link the object files with the `ld65.exe`, 
-user MUST set the option `-C` with the config file that reserved `ZEROPAGE` for `nsd.lib`.  
+user MUST set the option `-C` with the [Configuration files](https://cc65.github.io/doc/ld65.html#toc5) that reserved `ZEROPAGE` for `nsd.lib`.  
+
+And you SHOULD refer the documents [Defining a Custom cc65 Target](https://cc65.github.io/doc/customizing.html).
 
 
 ### Using label
@@ -73,7 +75,15 @@ The calling conversion of nsd.lib is [\_\_fastcall\_\_](https://github.com/cc65/
 
 
 ---
-# MML compiler `nsc.exe`
+## Note: If you want to use `nes.lib` in cc65.
+
+`nes.lib` in cc65 is using the any zeropage area with the absolute addressing.  
+However, this area does not reserve with the inner configuration files for NES in linker `ld65.exe`.  
+Therefore, you SHOULD refer the library source code of nes.lib, and document of [cc65](https://cc65.github.io/doc/).
+
+
+---
+## MML compiler `nsc.exe`
 
 MML compiler can convert to the aasembly source code for `ca65.exe`.
 
@@ -102,39 +112,39 @@ Therefore, your source code can access this song data.
 
 ***testmus.mml***
 ``` C
-#title	"Test"
-#Label	"_Test_"	//'_' is need for calling conversion of C langage.
-#bgm	1
+#title  "Test"
+#Label  "_Test_"        //'_' is need for calling conversion of C langage.
+#bgm    1
 
-#offsetPCM	$C000	//Address of Delta PCM. This is the same address as config file setting of ld65.exe
+#offsetPCM  $C000       //Address of Delta PCM. This is the same address as Configuration file setting of ld65.exe
 
 DPCM{
-	b1,	"../dmc/bd.dmc",14,0,64
-	c2,	"../dmc/bd.dmc",15,0,64
-	d2,	"../dmc/sd.dmc",15,0,64
-	e2,	"../dmc/sd.dmc",14,0,64
-	f+2,	"../dmc/hhc.dmc",15,0,64
-	a+2,	"../dmc/hho.dmc",15,0,64
-	c+3,	"../dmc/cymbal.dmc",15,0,64
+    b1,     "../dmc/bd.dmc",14,0,64
+    c2,     "../dmc/bd.dmc",15,0,64
+    d2,     "../dmc/sd.dmc",15,0,64
+    e2,     "../dmc/sd.dmc",14,0,64
+    f+2,    "../dmc/hhc.dmc",15,0,64
+    a+2,    "../dmc/hho.dmc",15,0,64
+    c+3,    "../dmc/cymbal.dmc",15,0,64
 
-	f2,	"../dmc/tom.dmc",10,0,64
-	g2,	"../dmc/tom.dmc",11,0,64
-	a2,	"../dmc/tom.dmc",12,0,64
-	b2,	"../dmc/tom.dmc",13,0,64
-	c3,	"../dmc/tom.dmc",14,0,64
-	d3,	"../dmc/tom.dmc",15,0,64
+    f2,     "../dmc/tom.dmc",10,0,64
+    g2,     "../dmc/tom.dmc",11,0,64
+    a2,     "../dmc/tom.dmc",12,0,64
+    b2,     "../dmc/tom.dmc",13,0,64
+    c3,     "../dmc/tom.dmc",14,0,64
+    d3,     "../dmc/tom.dmc",15,0,64
 }
+			
+Envelop( 0){15  L   12  R   10  8   7   6   D0  5   D1  4   D2  3   D3  L   2   }
+Envelop(100){   0   D36 L   1   2   3   2   1   0   -1  -2  -3  -2  -1  }
+Envelop(300){   3   2   L   0	}
 
-Envelop( 0){15	L	12	R	10	8	7	6	D0	5	D1	4	D2	3	D3	L	2	}
-Envelop(100){	0	D36	L	1	2	3	2	1	0	-1	-2	-3	-2	-1	}
-Envelop(300){	3	2	L	0	}
-
-Sub(0){	l4o4u8.	E@300	Em100	Ev0	cdefgab > c1,2.	}
+Sub(0){ l4o4u8. E@300   Em100   Ev0 cdefgab > c1,2. }
 
 BGM(0){
-	TR1	v12		S0
-	TR2	v8	r-8.	S0
-	TR5	o2l16	[2	c8f+f+	d8f+f+	c8f+f+	d8f+f+	]	`c+1
+    TR1 v12         S0
+    TR2 v8  r-8.    S0
+    TR5 o2 l16  [2  c8f+f+  d8f+f+  c8f+f+  d8f+f+  ]   `c+1
 }
 ```
 
@@ -142,27 +152,27 @@ BGM(0){
 ``` C
 #define	__NES__
 
-#include	<nes.h>
-#include	<conio.h>
-#include	"..\..\include\nsd.h"
+#include    <nes.h>
+#include    <conio.h>
+#include    "..\..\include\nsd.h"
 
 //Music Data
-extern	const	char		Test_BGM0[];		//Ｃ言語なので、シンボル先頭の'_'は不要。
-extern	const	nsd_dpcm	Test_DPCMinfo[];	//Ｃ言語なので、シンボル先頭の'_'は不要。
+extern  const   char        Test_BGM0[];        // '_' is not needed because this is C language.
+extern  const   nsd_dpcm    Test_DPCMinfo[];    // '_' is not needed because this is C language.
 
 //Main routine
 void	main()
 {
 
-	nsd_init();						//音源ドライバの初期化。必ず呼ぶ。
-	nsd_set_dpcm(Test_DPCMinfo);	//⊿PCM制御構造体のセット
+    nsd_init();                     // Initraize the driver.
+    nsd_set_dpcm(Test_DPCMinfo);    // Set the dpcm information.
 
-	nsd_play_bgm(Test_BGM0);		//Start music
+    nsd_play_bgm(Test_BGM0);        // Start music.
 
-	while(1){
-		waitvblank();
-		nsd_main();		//V-Blank毎に呼び出す。（ここに書かなくても、NMI割り込みでやっても良い。）
-	}
+    while(1){
+        waitvblank();
+        nsd_main();                 // Call by one V-Blank (As an alternative, call it with an NMI routine.)
+    }
 
 }
 ```
@@ -202,17 +212,17 @@ SEGMENTS {
 
 FEATURES {
     CONDES: segment = INIT,
-	    type = constructor,
-	    label = __CONSTRUCTOR_TABLE__,
-	    count = __CONSTRUCTOR_COUNT__;
+        type = constructor,
+        label = __CONSTRUCTOR_TABLE__,
+        count = __CONSTRUCTOR_COUNT__;
     CONDES: segment = RODATA,
-	    type = destructor,
-	    label = __DESTRUCTOR_TABLE__,
-	    count = __DESTRUCTOR_COUNT__;
+        type = destructor,
+        label = __DESTRUCTOR_TABLE__,
+        count = __DESTRUCTOR_COUNT__;
     CONDES: type = interruptor,
-	    segment = RODATA,
-	    label = __INTERRUPTOR_TABLE__,
-	    count = __INTERRUPTOR_COUNT__;
+        segment = RODATA,
+        label = __INTERRUPTOR_TABLE__,
+        count = __INTERRUPTOR_COUNT__;
 }
 
 SYMBOLS {
