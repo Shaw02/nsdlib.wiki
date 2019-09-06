@@ -20,7 +20,7 @@ In these include file, there is the prototype declaration for control function a
 
 
 ## Linking guide
-User SHOULD link the `nsd.lib` as object libraly with the `ld65.exe`.
+User SHOULD link the `nsd.lib` as object libraly to your project with the `ld65.exe`.
 
 
 ## Reference
@@ -29,35 +29,47 @@ User SHOULD link the `nsd.lib` as object libraly with the `ld65.exe`.
 
 This libraly is used the following segment.
 
-- `CODE` for main program.
-- `RDATA` for const dat.
-- `BSS` for control works on RAM. (Not on Zeropage)
-- `ZEROPAGE` for control works on Zeropage.
+- "`CODE`" for main program.
+- "`RDATA`" for const dat.
+- "`BSS`" for control works on RAM. (Not on Zeropage)
+- "`ZEROPAGE`" for control works on Zeropage.
 
-
-### Using memory
-
-This libraly is using any Zeropage area of 6502.  
-Therefore, when assemble `.s` file with the `ca65.exe` and compile `.c` file with the `cl65.exe`,
+As abobe, this library is using the `ZEROPAGE` area.  
+Therefore, when assemble `.s` file with the `ca65.exe` and when compile `.c` file with the `cl65.exe`,
 user MUST set the option `-t none`.  
 Moreover, when link the object files with the `ld65.exe`, 
-user MUST set the option `-C` with the config file that reserved zeropage for `nsd.lib`.  
+user MUST set the option `-C` with the config file that reserved `ZEROPAGE` for `nsd.lib`.  
 
 
 ### Using label
 
 In the label with extern define, this label names are started with `_nsd_`.
-(First `_` is for the calling conversion of C language.)
-
+(First `_` is for the calling conversion of C language.)  
 If C language, these label names start with `nsd_`.
 
 
----
-# Functions
+### Functions
 
-## Calling conversion
+#### Calling conversion
 
-__fastcall__ of cc65.
+The calling conversion of nsd.lib is [\_\_fastcall\_\_](https://github.com/cc65/wiki/wiki/Parameter-passing-and-calling-conventions#The_fastcall_calling_convention) of cc65.
+
+
+| Return value | Name | Contents |
+|----|----|----|
+| void | [[nsd_init]]      | Initraize the driver. |
+| void | [[nsd_set_dpcm]]  | Set the dpcm information. |
+| void | [[nsd_main]]      | Driver main routine. Please call by one V-blank. |
+| void |   nsd_main_bgm    | Driver main routine(BGM). Please call by one V-blank |
+| void |   nsd_main_se     | Driver main routine(SE). Please call by one V-blank. |
+| void | [[nsd_play_bgm]]  | Start the BGM. |
+| void | [[nsd_stop_bgm]]  | Stop the BGM. |
+| void | [[nsd_play_se]]   | Start the SE. |
+| void | [[nsd_stop_se]]   | Stop the BGM. |
+| void |   nsd_pause_bgm   | Pause the BGM. |
+| void |   nsd_resume_bgm  | Resume the BGM. |
+| void |   nsd_save        | Save the control work. |
+| void |    nsd_load       | Load the control work. |
 
 
 ---
@@ -66,14 +78,27 @@ __fastcall__ of cc65.
 MML compiler can convert to the aasembly source code for `ca65.exe`.
 
 
-## About the label name
+### About the label and segment name
 
-MML file can wirte the define of the label starting name.
-MML compiler `nsc.exe` will name the label automatic with the starting name.
+You can include the command to define label and segment name for assembly with the following command to the MML file:
+
+- `#label` command defines the starting name for the label.  
+If you do not declaration, MML compiler will name "`_nsd_`".  
+The MML compiler adds the following string and number to this starting name:
+    - "`DPCM`" for the delta pcm information struct ([[nsd_dpcm]]).
+    - "`BGM`" for the BGM data.
+    - "`SE`" for the SE data.
+- `#segment` command defines the name for the segment of the song data.  
+If you do not declaration, MML compiler will name "`RODATA`".
+- `#segmentPCM` command defines the name for the segment of Delta PCM data.  
+If you do not declaration, MML compiler will name "`PCMDATA`".
+
+Thers label will be declared extern.  
+Therefore, your source code can access this song data.
 
 
 ---
-# Samples
+## Samples
 
 ***testmus.mml***
 ``` C
