@@ -62,8 +62,8 @@ The calling conversion of nsd.lib is [\_\_fastcall\_\_](https://github.com/cc65/
 | void | [[nsd_init]]      | Initraize the driver. |
 | void | [[nsd_set_dpcm]]  | Set the dpcm information. |
 | void | [[nsd_main]]      | Driver main routine. Please call by one V-blank. |
-| void |   nsd_main_bgm    | Driver main routine(BGM). Please call by one V-blank |
-| void |   nsd_main_se     | Driver main routine(SE). Please call by one V-blank. |
+| void | [[nsd_main_bgm]]  | Driver main routine(BGM). Please call by one V-blank |
+| void | [[nsd_main_se]]   | Driver main routine(SE). Please call by one V-blank. |
 | void | [[nsd_play_bgm]]  | Start the BGM. |
 | void | [[nsd_stop_bgm]]  | Stop the BGM. |
 | void | [[nsd_play_se]]   | Start the SE. |

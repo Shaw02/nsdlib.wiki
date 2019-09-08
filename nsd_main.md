@@ -27,5 +27,5 @@ This function will play the BGM and SE.
 
 - If the bgm and se data is in another bank outside real memory area, User MUST allocate the bgm and se data to the real memory area with the bank change before call this function.
     - User can call BGM and SE separately.
-    Please refer `nsd_main_bgm()` and `nsd_main_se()`  
+    Please refer [[nsd_main_bgm()|nsd_main_bgm]] and [[nsd_main_se()|nsd_main_se]].  
 
