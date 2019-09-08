@@ -4,8 +4,8 @@
     - [[nsd_init]]
     - [[nsd_set_dpcm]]
     - [[nsd_main]]
-    - nsd_main_bgm
-    - nsd_main_se
+    - [[nsd_main_bgm]]
+    - [[nsd_main_se]]
     - [[nsd_play_bgm]]
     - [[nsd_stop_bgm]]
     - [[nsd_play_se]]
