@@ -25,7 +25,7 @@ This function will play the SE.
 - By using this nsd_main_se() and [[nsd_main_bgm()|nsd_main_bgm]] functions, you can place BGM and SE data in different banks.
 
 
-```Assembly
+``` Assembly
         .import         _nsd_main_se
         .import         _nsd_main_bgm
 .segment        "CODE"
